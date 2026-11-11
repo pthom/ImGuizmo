@@ -171,6 +171,10 @@ namespace ImCurveEdit
       // handle zoom and VScroll
       if (container.Contains(io.MousePos))
       {
+         // The wheel zooms: the editor (not its child window, which would then scroll) takes it from the
+         // windows around. Both axes: a trackpad's zoom gesture has a sideways part.
+         ImGui::SetKeyOwner(ImGuiKey_MouseWheelY, id);
+         ImGui::SetKeyOwner(ImGuiKey_MouseWheelX, id);
          if (fabsf(io.MouseWheel) > FLT_EPSILON)
          {
             const float r = (io.MousePos.y - offset.y) / ssize.y;
