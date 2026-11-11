@@ -88,6 +88,11 @@ static void HandleZoomScroll(ImRect regionRect, ViewState& viewState, const Opti
 
     if (regionRect.Contains(io.MousePos))
     {
+        // The wheel zooms: the graph takes it from the windows around. Both axes: a trackpad's zoom gesture has a
+        // sideways part.
+        const ImGuiID wheelOwner = ImGui::GetID("##GraphEditorZoom");
+        ImGui::SetKeyOwner(ImGuiKey_MouseWheelY, wheelOwner);
+        ImGui::SetKeyOwner(ImGuiKey_MouseWheelX, wheelOwner);
         if (io.MouseWheel < -FLT_EPSILON)
         {
             viewState.mFactorTarget *= 1.f - options.mZoomRatio;
