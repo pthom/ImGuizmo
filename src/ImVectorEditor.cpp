@@ -271,6 +271,12 @@ Result Editor::Draw(const char* id, Path& path, const Config& config) {
                            ImGuiButtonFlags_MouseButtonRight);
 
     hovered_ = ImGui::IsItemHovered();
+    if (!config.readOnly) {
+        // The wheel zooms: the canvas takes it from the windows around while hovered. Both axes: a trackpad's zoom
+        // gesture has a sideways part.
+        ImGui::SetItemKeyOwner(ImGuiKey_MouseWheelY);
+        ImGui::SetItemKeyOwner(ImGuiKey_MouseWheelX);
+    }
     const ImVec2 mouseScreen = ImGui::GetIO().MousePos;
     const Hit inputHit = HitTest(path, config, canvasOrigin, mouseScreen);
 
